@@ -86,7 +86,6 @@
       "areaLabel": "Service area",
       "country": "Czech Republic",
       "reassurance": "One point of contact for electrical, metalworking, and construction.",
-      "emailSubject": "New website inquiry",
       "form": {
         "heading": "No-obligation inquiry",
         "name": "Full name",
@@ -98,8 +97,11 @@
         },
         "message": "How can we help?",
         "messagePlaceholder": "For example, the type of work, project location, and expected timeframe…",
-        "submit": "Prepare email →",
-        "note": "Submitting opens your email app with a prepared message."
+        "submit": "Send inquiry →",
+        "sending": "Sending…",
+        "sent": "Thank you, your inquiry has been sent. We will get back to you as soon as possible.",
+        "error": "Sending failed. Please try again, or email us at info@tri-grid.cz.",
+        "note": "We use the details from this form only to handle your inquiry."
       }
     }
   },

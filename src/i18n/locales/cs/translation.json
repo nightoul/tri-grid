@@ -86,7 +86,6 @@
       "areaLabel": "Působnost",
       "country": "Česká republika",
       "reassurance": "Jeden kontakt pro elektrotechniku, kovovýrobu i stavebnictví.",
-      "emailSubject": "Nová poptávka z webu",
       "form": {
         "heading": "Nezávazná poptávka",
         "name": "Jméno a příjmení",
@@ -98,8 +97,11 @@
         },
         "message": "S čím vám můžeme pomoci?",
         "messagePlaceholder": "Například typ zakázky, místo realizace a předpokládaný termín…",
-        "submit": "Připravit e-mail →",
-        "note": "Po odeslání se otevře váš e-mailový program s připravenou zprávou."
+        "submit": "Odeslat poptávku →",
+        "sending": "Odesíláme…",
+        "sent": "Děkujeme, poptávka je odeslaná. Ozveme se vám co nejdříve.",
+        "error": "Odeslání se nepovedlo. Zkuste to prosím znovu, nebo nám napište na info@tri-grid.cz.",
+        "note": "Údaje z formuláře použijeme jen k vyřízení vaší poptávky."
       }
     }
   },

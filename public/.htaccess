@@ -1,7 +1,7 @@
 # Nastavení pro hosting Forpsi. Soubor se při buildu zkopíruje do dist/
 # a nahrává se na server spolu s ostatními soubory.
 # Hosting je Windows (IIS), který .htaccess čte, ale nepozná v něm HTTPS —
-# přesměrování na HTTPS a cache proto řeší web.config (stejná složka).
+# přesměrování na HTTPS proto řeší web.config (stejná složka).
 
 Options -MultiViews
 RewriteEngine On

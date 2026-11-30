@@ -139,6 +139,42 @@ a.contact__detail:hover {
   color: var(--navy-950);
 }
 
+.contact-form__submit:disabled {
+  background: var(--navy-800);
+  color: var(--paper-50);
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* výsledek odeslání; prázdný odstavec nezabírá místo */
+.contact-form__status {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.contact-form__status:empty {
+  display: none;
+}
+
+.contact-form__status--sent {
+  color: #1f7a4d;
+}
+
+.contact-form__status--error {
+  color: #b3261e;
+}
+
+/* skryté pole proti robotům (lidé ho nevidí ani nevyplní) */
+.contact-form .contact-form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .contact-form__note {
   margin: 12px 0 0;
   font-size: 0.75rem;

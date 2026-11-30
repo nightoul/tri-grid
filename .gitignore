@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# skutečné nastavení odesílání e-mailů (s heslem) nepatří do Gitu
+kontakt-config.php

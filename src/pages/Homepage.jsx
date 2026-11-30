@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import HexIcon from '../components/HexIcon.jsx'
@@ -20,20 +21,34 @@ function Homepage() {
   const whyList = t('home.why.list', { returnObjects: true })
   const processSteps = t('home.process.steps', { returnObjects: true })
 
-  function handleInquirySubmit(event) {
-    event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const subject = `${t('home.contact.emailSubject')} — ${data.get('division')}`
-    const body = [
-      `${t('home.contact.form.name')}: ${data.get('name')}`,
-      `${t('home.contact.form.email')}: ${data.get('email')}`,
-      `${t('home.contact.form.phone')}: ${data.get('phone') || '—'}`,
-      `${t('home.contact.form.division')}: ${data.get('division')}`,
-      '',
-      data.get('message'),
-    ].join('\n')
+  // Poptávka se odešle na send.php (public/send.php), který pošle e-mail.
+  // Stav: idle → sending → sent | error. Ve vývojovém serveru (npm run dev)
+  // PHP neběží, takže tam odeslání skončí chybou — funguje až na Forpsi.
+  const [formStatus, setFormStatus] = useState('idle')
+  const formOpenedAt = useRef(0)
 
-    window.location.href = `mailto:info@tri-grid.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  useEffect(() => {
+    formOpenedAt.current = Date.now()
+  }, [])
+
+  async function handleInquirySubmit(event) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const data = new FormData(form)
+    // jak dlouho byl formulář otevřený — rychlé "vyplnění" prozradí robota
+    data.set('elapsed', String(Date.now() - formOpenedAt.current))
+    data.set('lang', lang)
+    setFormStatus('sending')
+
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}send.php`, { method: 'POST', body: data })
+      const result = await response.json()
+      if (!response.ok || !result.ok) throw new Error(result.error || response.status)
+      form.reset()
+      setFormStatus('sent')
+    } catch {
+      setFormStatus('error')
+    }
   }
 
   return (
@@ -174,7 +189,18 @@ function Homepage() {
               {t('home.contact.form.message')}
               <textarea name="message" rows="5" placeholder={t('home.contact.form.messagePlaceholder')} required />
             </label>
-            <button className="contact-form__submit" type="submit">{t('home.contact.form.submit')}</button>
+            {/* past na roboty: lidé pole nevidí, roboti ho vyplní */}
+            <label className="contact-form__trap" aria-hidden="true">
+              Web
+              <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+            </label>
+            <button className="contact-form__submit" type="submit" disabled={formStatus === 'sending'}>
+              {formStatus === 'sending' ? t('home.contact.form.sending') : t('home.contact.form.submit')}
+            </button>
+            <p className={`contact-form__status contact-form__status--${formStatus}`} role="status">
+              {formStatus === 'sent' && t('home.contact.form.sent')}
+              {formStatus === 'error' && t('home.contact.form.error')}
+            </p>
             <p className="contact-form__note">{t('home.contact.form.note')}</p>
           </form>
         </div>

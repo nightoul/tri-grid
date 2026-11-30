@@ -9,8 +9,15 @@ Po pushi do `master` GitHub Actions (`.github/workflows/deploy.yml`) web zkontro
 Přístup na FTP je v Settings → Secrets and variables → Actions: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`.
 
 Hosting je Windows (IIS). Oba soubory v `public/` se při buildu zkopírují do `dist/`:
-- `web.config` — přesměrování na HTTPS (SSL certifikát zdarma je aktivní v administraci Forpsi u webhostingu) a cache
+- `web.config` — přesměrování na HTTPS (SSL certifikát zdarma je aktivní v administraci Forpsi u webhostingu)
 - `.htaccess` — přímé odkazy na podstránky (např. `/cs/reference`)
+- `send.php` — odesílání poptávek z kontaktního formuláře (viz níže)
+
+## Kontaktní formulář
+
+Formulář na úvodní stránce posílá data na `send.php` (PHP 8.1 na Forpsi) a ten pošle e-mail přes `smtp.forpsi.com`. Přístup ke schránce je v souboru `data/kontakt-config.php` na Forpsi — **mimo Git** (repozitář je veřejný) a mimo `www/`, takže není dostupný z webu. Vzor je v `server/kontakt-config.example.php`: zkopírovat, doplnit heslo a nahrát do složky `data/` přes WebFTP v administraci Forpsi. Při změně hesla schránky je potřeba soubor aktualizovat.
+
+Ochrana proti spamu: skryté pole, minimální doba vyplnění a nejvýš 5 poptávek za hodinu z jedné IP. Lokálně (`npm run dev`) PHP neběží, odeslání tam skončí chybovou hláškou.
 
 FTP na Forpsi je povolené jen z vybraných zemí (CZ, SK, US — GitHub Actions běží v USA). Když nasazení skončí chybou `530 User cannot log in`, zkontrolovat FTP log v administraci Forpsi (Webhosting → tri-grid.cz → FTP).
 
