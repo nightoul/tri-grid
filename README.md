@@ -9,8 +9,10 @@ Po pushi do `master` GitHub Actions (`.github/workflows/deploy.yml`) web zkontro
 Přístup na FTP je v Settings → Secrets and variables → Actions: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`.
 
 Hosting je Windows (IIS). Oba soubory v `public/` se při buildu zkopírují do `dist/`:
-- `web.config` — přesměrování na HTTPS (SSL certifikát zdarma je aktivní v administraci Forpsi u webhostingu)
-- `.htaccess` — přímé odkazy na podstránky (např. `/cs/reference`) a cache
+- `web.config` — přesměrování na HTTPS (SSL certifikát zdarma je aktivní v administraci Forpsi u webhostingu) a cache
+- `.htaccess` — přímé odkazy na podstránky (např. `/cs/reference`)
+
+FTP na Forpsi je povolené jen z vybraných zemí (CZ, SK, US — GitHub Actions běží v USA). Když nasazení skončí chybou `530 User cannot log in`, zkontrolovat FTP log v administraci Forpsi (Webhosting → tri-grid.cz → FTP).
 
 Ruční nahrání (jen v nouzi): `npm run build` a obsah složky `dist/` včetně skrytého `.htaccess` nahrát do `www/` na Forpsi.
 

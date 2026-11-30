@@ -47,8 +47,10 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          # obyčejné FTP — přihlášení přes FTPS server Forpsi odmítal (530)
-          protocol: ftp
+          # šifrované FTP; Forpsi pouští FTP jen z povolených zemí
+          # (admin → Webhosting → tri-grid.cz → FTP → restrict access to FTP:
+          # CZ, SK, US — GitHub běží v USA). Jinak chyba 530.
+          protocol: ftps
           local-dir: ./dist/
           # kořenová složka webu na Forpsi
           server-dir: ./www/

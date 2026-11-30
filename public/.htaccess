@@ -1,7 +1,7 @@
 # Nastavení pro hosting Forpsi. Soubor se při buildu zkopíruje do dist/
 # a nahrává se na server spolu s ostatními soubory.
 # Hosting je Windows (IIS), který .htaccess čte, ale nepozná v něm HTTPS —
-# přesměrování na HTTPS proto řeší web.config (stejná složka).
+# přesměrování na HTTPS a cache proto řeší web.config (stejná složka).
 
 Options -MultiViews
 RewriteEngine On
@@ -12,15 +12,3 @@ RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.html [L]
-
-# Cache: soubory v assets/ mají v názvu otisk obsahu, takže se můžou
-# cachovat na rok; index.html se kontroluje pokaždé, aby byla vidět
-# nová verze hned po nahrání.
-<IfModule mod_headers.c>
-  <If "%{REQUEST_URI} =~ m#/assets/#">
-    Header set Cache-Control "public, max-age=31536000, immutable"
-  </If>
-  <FilesMatch "\.html$">
-    Header set Cache-Control "no-cache"
-  </FilesMatch>
-</IfModule>
