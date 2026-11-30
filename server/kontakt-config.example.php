@@ -10,8 +10,8 @@
 return [
     'smtp_host' => 'smtp.forpsi.com',
     'smtp_port' => 465,
-    // schránka, přes kterou web odesílá (doporučeno samostatná, např. web@tri-grid.cz)
-    'smtp_user' => 'web@tri-grid.cz',
+    // schránka, přes kterou web odesílá (stejná, do které poptávky chodí)
+    'smtp_user' => 'info@tri-grid.cz',
     'smtp_pass' => 'SEM-HESLO-SCHRANKY',
     // kam poptávky chodí
     'to' => 'info@tri-grid.cz',

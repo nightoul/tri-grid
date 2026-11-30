@@ -15,7 +15,7 @@ Hosting je Windows (IIS). Oba soubory v `public/` se při buildu zkopírují do 
 
 ## Kontaktní formulář
 
-Formulář na úvodní stránce posílá data na `send.php` (PHP 8.1 na Forpsi) a ten pošle e-mail přes `smtp.forpsi.com`. Přístup ke schránce je v souboru `data/kontakt-config.php` na Forpsi — **mimo Git** (repozitář je veřejný) a mimo `www/`, takže není dostupný z webu. Vzor je v `server/kontakt-config.example.php`: zkopírovat, doplnit heslo a nahrát do složky `data/` přes WebFTP v administraci Forpsi. Při změně hesla schránky je potřeba soubor aktualizovat.
+Formulář na úvodní stránce posílá data na `send.php` (PHP 8.1 na Forpsi) a ten pošle e-mail přes `smtp.forpsi.com` — odesílá i přijímá schránka `info@tri-grid.cz`. Přístup ke schránce je v souboru `data/kontakt-config.php` na Forpsi — **mimo Git** (repozitář je veřejný) a mimo `www/`, takže není dostupný z webu. Vzor je v `server/kontakt-config.example.php`: zkopírovat, doplnit heslo a nahrát do složky `data/` přes WebFTP v administraci Forpsi. Při změně hesla schránky je potřeba soubor aktualizovat.
 
 Ochrana proti spamu: skryté pole, minimální doba vyplnění a nejvýš 5 poptávek za hodinu z jedné IP. Lokálně (`npm run dev`) PHP neběží, odeslání tam skončí chybovou hláškou.
 
