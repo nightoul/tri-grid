@@ -8,7 +8,9 @@ Po pushi do `master` GitHub Actions (`.github/workflows/deploy.yml`) web zkontro
 
 Přístup na FTP je v Settings → Secrets and variables → Actions: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`.
 
-`public/.htaccess` (při buildu se zkopíruje do `dist/`) přesměruje web na HTTPS, zajistí, že fungují přímé odkazy na podstránky (např. `/cs/reference`), a nastaví cache.
+Hosting je Windows (IIS). Oba soubory v `public/` se při buildu zkopírují do `dist/`:
+- `web.config` — přesměrování na HTTPS (SSL certifikát zdarma je aktivní v administraci Forpsi u webhostingu)
+- `.htaccess` — přímé odkazy na podstránky (např. `/cs/reference`) a cache
 
 Ruční nahrání (jen v nouzi): `npm run build` a obsah složky `dist/` včetně skrytého `.htaccess` nahrát do `www/` na Forpsi.
 

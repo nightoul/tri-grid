@@ -1,13 +1,10 @@
-# Nastavení pro hosting Forpsi (Apache). Soubor se při buildu zkopíruje
-# do dist/ a nahrává se na server spolu s ostatními soubory.
+# Nastavení pro hosting Forpsi. Soubor se při buildu zkopíruje do dist/
+# a nahrává se na server spolu s ostatními soubory.
+# Hosting je Windows (IIS), který .htaccess čte, ale nepozná v něm HTTPS —
+# přesměrování na HTTPS proto řeší web.config (stejná složka).
 
 Options -MultiViews
 RewriteEngine On
-
-# Vždy přes HTTPS (druhá podmínka brání smyčce, když HTTPS řeší proxy).
-RewriteCond %{HTTPS} !=on
-RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Stránky webu (/cs/reference, /en/o-nas …) nejsou skutečné soubory —
 # vše, co na serveru neexistuje, dostane index.html a stránku vybere React.
